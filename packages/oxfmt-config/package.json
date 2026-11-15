@@ -11,8 +11,12 @@
   "homepage": "https://github.com/froko/shared-configs/tree/main/#readme",
   "license": "MIT",
   "type": "module",
+  "types": "./index.d.ts",
   "exports": {
-    ".": "./index.js",
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
     "./json": "./.oxfmtrc.json"
   },
   "publishConfig": {
