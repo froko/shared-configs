@@ -2,7 +2,7 @@
 
 ## Repository
 
-pnpm monorepo (pnpm 10, Node 24) managed by Nx. Five packages under `packages/`,
+pnpm monorepo (pnpm 12, Node 26) managed by Nx. Five packages under `packages/`,
 published to npm under the `@froko` scope (except where noted):
 
 - **`prettier-config`** - shareable Prettier config (ESM, `index.js`)
@@ -86,5 +86,9 @@ changes are package-specific.
 - `renovate-config` is `"private": true` - consumers reference it via
   `github>froko/shared-configs//packages/renovate-config/index.json`, not via
   npm.
+- pnpm settings live in `pnpm-workspace.yaml` (pnpm 11+ ignores the `pnpm` field
+  in `package.json`). Dependencies with build scripts must be listed in
+  `allowBuilds`, otherwise the install fails. Packages published less than a day
+  ago are rejected (`minimumReleaseAge`) - wait instead of relaxing the policy.
 - `.prettierignore` excludes `.nx/`, `CHANGELOG.md`, `pnpm-lock.yaml` and
   `packages/*/test/fixtures/`.

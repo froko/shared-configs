@@ -13,15 +13,10 @@
     "test": "nx run-many -t test"
   },
   "devDependencies": {
-    "@nx/js": "^23.0.1",
-    "nx": "^23.0.1",
-    "prettier": "^3.9.4"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "nx"
-    ]
+    "@nx/js": "^24.1.1",
+    "nx": "^24.1.1",
+    "prettier": "^3.10.2"
   },
   "prettier": "./packages/prettier-config/index.js",
-  "packageManager": "pnpm@10.27.0"
+  "packageManager": "pnpm@12.26.0"
 }
