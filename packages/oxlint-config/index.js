@@ -13,10 +13,12 @@ const config = {
     '@typescript-eslint/no-explicit-any': 'warn',
     '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],
     '@typescript-eslint/no-non-null-assertion': 'warn',
+    'sort-imports': ['warn', { ignoreDeclarationSort: true, ignoreCase: true }],
+    'import/first': 'warn',
     'import/no-cycle': 'error',
     'import/no-self-import': 'error',
     'import/no-duplicates': 'warn',
-    'no-unassigned-import': 'off',
+    'import/no-unassigned-import': 'off',
   },
   ignorePatterns: ['node_modules', 'dist', 'build', 'coverage'],
 }

@@ -23,6 +23,6 @@
     "access": "public"
   },
   "peerDependencies": {
-    "oxlint": ">=1.0.0"
+    "oxlint": ">=1.50.0 <2.0.0"
   }
 }
