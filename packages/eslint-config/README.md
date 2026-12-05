@@ -6,9 +6,9 @@
 ## 📥 Installation
 
 ```bash
-npm install --save-dev @froko/eslint-config eslint
-yarn add --dev @froko/eslint-config eslint
-pnpm install --save-dev @froko/eslint-config eslint
+npm install --save-dev @froko/eslint-config eslint typescript
+yarn add --dev @froko/eslint-config eslint typescript
+pnpm install --save-dev @froko/eslint-config eslint typescript
 ```
 
 ## 🔩 Usage
