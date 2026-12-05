@@ -1,3 +1,22 @@
+## 3.3.0 (2026-12-05)
+
+### 🚀 Features
+
+- **eslint-config:** add typescript as peer dependency ([c9b1db6](https://github.com/froko/shared-configs/commit/c9b1db6))
+- **oxfmt-config:** ship TypeScript declarations ([b19ce07](https://github.com/froko/shared-configs/commit/b19ce07))
+- **oxfmt-config:** pin import sorting options ([cfcfd76](https://github.com/froko/shared-configs/commit/cfcfd76))
+- **oxlint-config:** ship TypeScript declarations ([d8efd1a](https://github.com/froko/shared-configs/commit/d8efd1a))
+
+### 🩹 Fixes
+
+- **eslint-config:** skip .gitignore if it does not exist ([13275f6](https://github.com/froko/shared-configs/commit/13275f6))
+- **eslint-config:** update dependencies ([ecf7ba4](https://github.com/froko/shared-configs/commit/ecf7ba4))
+- **oxlint-config:** enforce sorted import members and import placement ([a5cc08b](https://github.com/froko/shared-configs/commit/a5cc08b))
+
+### ❤️ Thank You
+
+- Patrick Ineichen @froko
+
 ## 3.2.1 (2026-07-04)
 
 ### 🩹 Fixes
