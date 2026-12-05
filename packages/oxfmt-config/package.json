@@ -19,10 +19,21 @@
     },
     "./json": "./.oxfmtrc.json"
   },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    ".oxfmtrc.json"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
   "publishConfig": {
     "access": "public"
   },
   "peerDependencies": {
     "oxfmt": ">=0.43.0 <1.0.0"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.81.0"
   }
 }

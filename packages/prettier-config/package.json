@@ -12,10 +12,20 @@
   "license": "MIT",
   "type": "module",
   "exports": "./index.js",
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
   "publishConfig": {
     "access": "public"
   },
   "peerDependencies": {
     "prettier": ">=3.8.3 <4.0.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
   }
 }

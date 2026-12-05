@@ -2,6 +2,9 @@
   "targetDefaults": {
     "format": {
       "cache": true
+    },
+    "test": {
+      "cache": true
     }
   },
   "release": {
