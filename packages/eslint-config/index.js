@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import path from 'node:path'
 
 import js from '@eslint/js'
@@ -10,7 +11,9 @@ import tseslint from 'typescript-eslint'
 const gitingore = path.resolve(process.cwd(), '.gitignore')
 
 export const defaultConfig = [
-  includeIgnoreFile(gitingore, { gitignoreResolution: true }),
+  ...(existsSync(gitingore)
+    ? [includeIgnoreFile(gitingore, { gitignoreResolution: true })]
+    : []),
   {
     files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
     plugins: { js },

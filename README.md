@@ -84,7 +84,8 @@ pnpm install --save-dev @froko/eslint-config eslint
 
 The default configuration includes recommended rules for JavaScript, strict and
 stylistic rules for TypeScript and the SimpleImportSort plugin. Files and
-directories defined in `.gitignore` are ignored automatically.
+directories defined in `.gitignore` are ignored automatically, if a `.gitignore`
+exists in the directory ESLint is run from.
 
 ```js
 // eslint.config.js
@@ -115,11 +116,12 @@ export default defineConfig(
 ### 📝 Content
 
 ```js
+import { existsSync } from 'node:fs'
 import path from 'node:path'
 
-import { includeIgnoreFile } from '@eslint/compat'
 import js from '@eslint/js'
 import eslintConfigPrettier from 'eslint-config-prettier'
+import { includeIgnoreFile } from 'eslint/config'
 import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
@@ -127,20 +129,24 @@ import tseslint from 'typescript-eslint'
 const gitingore = path.resolve(process.cwd(), '.gitignore')
 
 export const defaultConfig = [
-  includeIgnoreFile(gitingore),
+  ...(existsSync(gitingore)
+    ? [includeIgnoreFile(gitingore, { gitignoreResolution: true })]
+    : []),
   {
     files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
     plugins: { js },
-    extends: ['js/recommended'],
     languageOptions: {
       globals: {
         ...globals.browser,
         ...globals.node,
       },
     },
+    rules: {
+      ...js.configs.recommended.rules,
+    },
   },
-  tseslint.configs.strict,
-  tseslint.configs.stylistic,
+  ...tseslint.configs.strict,
+  ...tseslint.configs.stylistic,
   {
     plugins: { 'simple-import-sort': simpleImportSort },
     rules: {
