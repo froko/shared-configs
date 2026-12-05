@@ -45,7 +45,7 @@ importers:
   packages/oxfmt-config:
     dependencies:
       oxfmt:
-        specifier: '>=0.43.0'
+        specifier: '>=0.43.0 <1.0.0'
         version: 0.49.0
 
   packages/oxlint-config:

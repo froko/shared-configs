@@ -23,6 +23,6 @@
     "access": "public"
   },
   "peerDependencies": {
-    "oxfmt": ">=0.43.0"
+    "oxfmt": ">=0.43.0 <1.0.0"
   }
 }
