@@ -28,31 +28,53 @@ jobs:
       contents: read
       id-token: write # npm trusted publishing (OIDC) and provenance
     steps:
-      - uses: actions/checkout@v7.0.1
+      # main only accepts pushes through a pull request unless the pusher can
+      # bypass the ruleset, which GITHUB_TOKEN cannot but the GitHub App can
+      - name: Generate token
+        id: generate_token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          # main only accepts pushes through a pull request unless the pusher
-          # can bypass the ruleset, which GITHUB_TOKEN cannot
-          token: ${{ secrets.RELEASE_TOKEN }}
-      - uses: pnpm/action-setup@v6.1.1
-      # No `registry-url` and no cache: a configured auth token would stop
-      # pnpm from using OIDC, and release builds must not restore caches
-      - uses: actions/setup-node@v7.2.0
+          token: ${{ steps.generate_token.outputs.token }}
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # No `registry-url` and no cache: a configured auth token would stop pnpm
+      # from using OIDC, and release builds must not restore caches
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec prettier --check .
-      - run: pnpm test
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check formatting
+        run: pnpm exec prettier --check .
+
+      - name: Test
+        run: pnpm test
+
       - name: Configure git identity
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
       - name: Version, changelog, tag, GitHub release and publish
         if: ${{ !inputs.publish-only }}
         run: pnpm exec nx release --yes ${{ inputs.dry-run && '--dry-run' || '' }}
         env:
-          GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}
+
       - name: Publish only
         if: ${{ inputs.publish-only }}
         run: pnpm exec nx release publish ${{ inputs.dry-run && '--dry-run' || '' }}

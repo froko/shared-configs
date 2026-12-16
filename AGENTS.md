@@ -56,9 +56,10 @@ tests, then `nx release --yes` (version bump for all packages as one fixed
 group, changelog, release commit, tag, push, GitHub release, publish). Use the
 `dry-run` input to preview, and `publish-only` to retry a failed publish.
 
-- Pushing to `main` needs the `RELEASE_TOKEN` secret (fine-grained PAT of a
-  repository admin): the `main` ruleset requires pull requests and only admins
-  can bypass it, which `GITHUB_TOKEN` cannot.
+- Pushing to `main` uses a GitHub App token (`BOT_CLIENT_ID` and
+  `BOT_PRIVATE_KEY` secrets, `actions/create-github-app-token`). The `main`
+  ruleset requires pull requests, so the app must be in the ruleset's bypass
+  list and installed on this repository; `GITHUB_TOKEN` cannot bypass it.
 - npm authentication is trusted publishing (OIDC), no npm token. Every package
   needs a trusted publisher for repository `froko/shared-configs` and workflow
   `release.yaml`. A new package must be published manually once first, because
