@@ -1,7 +1,7 @@
 # shared-configs
 
 A MonoRepo with shared configurations for prettier, ESLint, oxfmt, oxlint and
-renovate.
+renovate, plus a Vite+ project template.
 
 | **Package**                                                                                                      | **Version**                                                             | **Downloads**                                                                                                 |
 | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -9,6 +9,7 @@ renovate.
 | 📦 [`@froko/eslint-config`](https://npmjs.com/package/@froko/eslint-config)                                      | ![](https://img.shields.io/npm/v/%40froko%2Feslint-config/latest.svg)   | [![](https://img.shields.io/npm/dw/@froko/eslint-config)](https://npmjs.com/package/@froko/eslint-config)     |
 | 📦 [`@froko/oxfmt-config`](https://npmjs.com/package/@froko/oxfmt-config)                                        | ![](https://img.shields.io/npm/v/%40froko%2Foxfmt-config/latest.svg)    | [![](https://img.shields.io/npm/dw/@froko/oxfmt-config)](https://npmjs.com/package/@froko/oxfmt-config)       |
 | 📦 [`@froko/oxlint-config`](https://npmjs.com/package/@froko/oxlint-config)                                      | ![](https://img.shields.io/npm/v/%40froko%2Foxlint-config/latest.svg)   | [![](https://img.shields.io/npm/dw/@froko/oxlint-config)](https://npmjs.com/package/@froko/oxlint-config)     |
+| 📦 [`@froko/create`](https://npmjs.com/package/@froko/create)                                                    | ![](https://img.shields.io/npm/v/%40froko%2Fcreate/latest.svg)          | [![](https://img.shields.io/npm/dw/@froko/create)](https://npmjs.com/package/@froko/create)                   |
 | 📝 [`@froko/renovate-config`](https://github.com/froko/shared-configs/blob/main/README.md#-frokorenovate-config) | -                                                                       | -                                                                                                             |
 
 ---
@@ -337,6 +338,39 @@ The import rules complement the import sorting of
   oxfmt does not merge.
 
 To enforce these rules, run `oxlint` in CI.
+
+---
+
+## 📦 [`@froko/create`](https://www.npmjs.com/package/@froko/create)
+
+Project templates for [Vite+](https://viteplus.dev).
+
+### 🔩 Usage
+
+```bash
+vp create @froko        # pick a template
+vp create @froko:app    # vanilla TypeScript app
+```
+
+Without a global `vp`: `pnpm create vite-plus @froko:app --directory my-app`
+
+### 📝 Content
+
+The `app` template contains:
+
+- Vite+ setup with `vite.config.ts` using
+  [`@froko/oxfmt-config`](https://www.npmjs.com/package/@froko/oxfmt-config) and
+  [`@froko/oxlint-config`](https://www.npmjs.com/package/@froko/oxlint-config)
+  in the `fmt` and `lint` blocks (Vite+ ignores `.oxfmtrc.json` and
+  `.oxlintrc.json`)
+- `.gitignore`, `.gitattributes` and `.editorconfig` from my gists
+  ([.gitignore](https://gist.github.com/froko/57762122631824cbe482463fd40dc5b0),
+  [.gitattributes](https://gist.github.com/froko/9f1b9e009c07776b5d9e18bfec213f1f),
+  [.editorconfig](https://gist.github.com/froko/077307202c35944d4be14da9947f80fe))
+- a minimal TypeScript app (`index.html`, `src/main.ts`, `tsconfig.json`)
+
+`vp create` pins `vite-plus` and the `vite` alias to the versions of the `vp`
+CLI that runs it, so the template itself contains no Vite+ versions.
 
 ---
 

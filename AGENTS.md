@@ -2,13 +2,15 @@
 
 ## Repository
 
-pnpm monorepo (pnpm 12, Node 26) managed by Nx. Five packages under `packages/`,
+pnpm monorepo (pnpm 12, Node 26) managed by Nx. Six packages under `packages/`,
 published to npm under the `@froko` scope (except where noted):
 
 - **`prettier-config`** - shareable Prettier config (ESM, `index.js`)
 - **`eslint-config`** - shareable ESLint flat-config (ESM, `index.js`)
 - **`oxfmt-config`** - shareable oxfmt config (ESM, `index.js`)
 - **`oxlint-config`** - shareable oxlint config (ESM, `index.js`)
+- **`create`** - Vite+ project templates (`vp create @froko:app`), shipped as
+  `templates/` with a `createConfig.templates` manifest in `package.json`
 - **`renovate-config`** - shareable Renovate preset (`index.json`, **private** -
   not published to npm, consumed via GitHub reference)
 
@@ -33,6 +35,8 @@ runs the config against fixtures in `test/fixtures/` using the real tool:
   with `expected.*`
 - linters (`eslint-config`, `oxlint-config`): expect no diagnostics for
   `valid.ts` and a specific set of rule IDs for `invalid.ts`
+- `create`: assert that each template has its dotfiles and wires up the oxfmt
+  and oxlint configs, and that they survive `npm pack`
 - `oxfmt-config` / `oxlint-config`: assert that the JSON config equals the JS
   config and run all checks against both
 
@@ -83,6 +87,15 @@ changes are package-specific.
 - `oxfmt-config` / `oxlint-config` bundle nothing. Each has dual exports: `.` →
   `index.js` (JS object) and `./json` → the raw `.oxfmtrc.json` /
   `.oxlintrc.json`. Keep both in sync when changing rules (enforced by tests).
+- `create` templates are copied as-is by `vp create` (no template engine). Only
+  `_gitignore` is renamed to `.gitignore`; `.gitattributes` and `.editorconfig`
+  ship as real dotfiles. Vite+ ignores `.oxfmtrc.json` / `.oxlintrc.json`, so
+  the template's `vite.config.ts` spreads the JS configs into `fmt` / `lint`.
+- `create` templates must not contain Vite+ versions: `vite-plus` and the `vite`
+  alias use `latest`, and `vp create` pins them to the running CLI's versions
+  (and writes the pnpm catalog). Don't add a `pnpm-workspace.yaml`.
+- The dotfiles in `packages/create/templates/*` are vendored copies of the
+  gists. Update them with `pnpm --filter @froko/create sync`, never by hand.
 - `renovate-config` is `"private": true` - consumers reference it via
   `github>froko/shared-configs//packages/renovate-config/index.json`, not via
   npm.
