@@ -19,6 +19,7 @@ const config = {
     'import/no-self-import': 'error',
     'import/no-duplicates': 'warn',
     'import/no-unassigned-import': 'off',
+    'react/react-in-jsx-scope': 'off',
   },
   ignorePatterns: ['node_modules', 'dist', 'build', 'coverage'],
 }

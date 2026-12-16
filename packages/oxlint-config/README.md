@@ -81,7 +81,8 @@ export default defineConfig({
     "import/no-cycle": "error",
     "import/no-self-import": "error",
     "import/no-duplicates": "warn",
-    "import/no-unassigned-import": "off"
+    "import/no-unassigned-import": "off",
+    "react/react-in-jsx-scope": "off"
   },
   "ignorePatterns": ["node_modules", "dist", "build", "coverage"]
 }
@@ -99,3 +100,7 @@ The import rules complement the import sorting of
   oxfmt does not merge.
 
 To enforce these rules, run `oxlint` in CI.
+
+`react/react-in-jsx-scope` is turned off because the `suspicious` category
+enables it, and it only applies to the classic JSX runtime. Oxlint ignores the
+setting when the `react` plugin is not enabled.
