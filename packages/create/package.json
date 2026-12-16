@@ -16,7 +16,9 @@
   "homepage": "https://github.com/froko/shared-configs/tree/main/#readme",
   "license": "MIT",
   "type": "module",
-  "bin": "./bin/index.js",
+  "bin": {
+    "create": "bin/index.js"
+  },
   "files": [
     "bin",
     "src",
