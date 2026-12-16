@@ -16,12 +16,16 @@
   "homepage": "https://github.com/froko/shared-configs/tree/main/#readme",
   "license": "MIT",
   "type": "module",
+  "bin": "./bin/index.js",
   "files": [
+    "bin",
+    "src",
     "templates"
   ],
   "scripts": {
     "sync": "node scripts/sync-dotfiles.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "test:integration": "VP_INTEGRATION=1 node --test test/integration.test.js"
   },
   "publishConfig": {
     "access": "public"

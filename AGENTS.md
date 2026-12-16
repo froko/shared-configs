@@ -94,6 +94,12 @@ changes are package-specific.
 - `create` templates must not contain Vite+ versions: `vite-plus` and the `vite`
   alias use `latest`, and `vp create` pins them to the running CLI's versions
   (and writes the pnpm catalog). Don't add a `pnpm-workspace.yaml`.
+- `create` also ships an overlay CLI (`bin/index.js`, logic in `src/apply.js`)
+  that patches `vite.config.ts` of a project scaffolded by another template. It
+  relies on the shape `vp create` writes (`fmt: {}` and a `lint` block inside
+  `defineConfig({ ... })`). Verify against real scaffolds after Vite+ updates
+  with `pnpm --filter @froko/create test:integration` (needs network and a
+  global `vp`; skipped in the normal `test` run).
 - The dotfiles in `packages/create/templates/*` are vendored copies of the
   gists. Update them with `pnpm --filter @froko/create sync`, never by hand.
 - `renovate-config` is `"private": true` - consumers reference it via
