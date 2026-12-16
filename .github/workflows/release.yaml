@@ -1,0 +1,58 @@
+name: 'Release'
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: 'Preview only: no commit, tag, push, GitHub release or publish'
+        type: boolean
+        default: false
+      publish-only:
+        description: 'Only publish the versions already on main (recovery after a failed publish)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC) and provenance
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          # main only accepts pushes through a pull request unless the pusher
+          # can bypass the ruleset, which GITHUB_TOKEN cannot
+          token: ${{ secrets.RELEASE_TOKEN }}
+      - uses: pnpm/action-setup@v6.1.1
+      # No `registry-url` and no cache: a configured auth token would stop
+      # pnpm from using OIDC, and release builds must not restore caches
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec prettier --check .
+      - run: pnpm test
+      - name: Configure git identity
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Version, changelog, tag, GitHub release and publish
+        if: ${{ !inputs.publish-only }}
+        run: pnpm exec nx release --yes ${{ inputs.dry-run && '--dry-run' || '' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+      - name: Publish only
+        if: ${{ inputs.publish-only }}
+        run: pnpm exec nx release publish ${{ inputs.dry-run && '--dry-run' || '' }}
