@@ -372,6 +372,32 @@ The `app` template contains:
 `vp create` pins `vite-plus` and the `vite` alias to the versions of the `vp`
 CLI that runs it, so the template itself contains no Vite+ versions.
 
+### Existing or framework projects
+
+Scaffold with the official template first, then apply the froko setup. This
+works with any framework that `vp create` supports, so there are no
+framework-specific templates to maintain:
+
+```bash
+vp create vite -- my-app --template react-ts
+cd my-app
+pnpm dlx @froko/create        # or: pnpm dlx @froko/create ../my-app --dry-run
+vp install && vp check --fix
+```
+
+It does four things and is safe to run twice:
+
+- replaces `fmt: {}` in `vite.config.ts` with `@froko/oxfmt-config`, and wraps
+  the generated `lint` block in `mergeConfig(oxlintConfig, { ... })` so that
+  framework plugins and rules are kept
+- adds `@froko/oxfmt-config` and `@froko/oxlint-config` as devDependencies
+- writes `.editorconfig` and `.gitattributes`
+- merges `.gitignore`, keeping existing patterns under `# Project-specific`
+
+It fails without changing anything if `vite.config.*` is not
+`defineConfig({ ... })` with an object literal. Options: `--dry-run`,
+`--install`, `--no-dotfiles`.
+
 ---
 
 ## 📝 @froko/renovate-config
