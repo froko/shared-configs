@@ -1,3 +1,20 @@
+## 3.4.0 (2026-12-16)
+
+### 🚀 Features
+
+- **create:** add Vite+ app template ([#122](https://github.com/froko/shared-configs/pull/122))
+- **create:** add overlay command for framework projects ([#123](https://github.com/froko/shared-configs/pull/123))
+
+### 🩹 Fixes
+
+- **create:** keep the bin entry when publishing ([#128](https://github.com/froko/shared-configs/pull/128))
+- **eslint-config:** update dependencies ([3832f0a](https://github.com/froko/shared-configs/commit/3832f0a))
+- **oxlint-config:** disable react/react-in-jsx-scope ([#124](https://github.com/froko/shared-configs/pull/124))
+
+### ❤️ Thank You
+
+- Patrick Ineichen @froko
+
 ## 3.3.0 (2026-12-05)
 
 ### 🚀 Features
