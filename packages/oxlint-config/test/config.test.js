@@ -51,3 +51,15 @@ for (const configFile of ['../index.js', '../.oxlintrc.json']) {
     )
   })
 }
+
+test('does not require React in scope when the react plugin is enabled', () => {
+  const file = path('fixtures/react.tsx')
+
+  assert.ok(
+    lint(path('fixtures/react-control.oxlintrc.json'), file).includes(
+      'react(react-in-jsx-scope)',
+    ),
+    'control config reports the rule',
+  )
+  assert.deepEqual(lint(path('fixtures/react.oxlintrc.json'), file), [])
+})
