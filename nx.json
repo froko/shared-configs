@@ -10,11 +10,11 @@
   "release": {
     "version": {
       "conventionalCommits": true
-    }
-  },
-  "changelog": {
-    "workspaceChangelog": {
-      "createRelease": "github"
+    },
+    "changelog": {
+      "workspaceChangelog": {
+        "createRelease": "github"
+      }
     }
   },
   "analytics": true
