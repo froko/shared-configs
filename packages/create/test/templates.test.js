@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
@@ -48,4 +48,18 @@ test('published tarball contains the dotfiles', () => {
       assert.ok(paths.includes(`${template.slice(2)}/${file}`), file)
     }
   }
+})
+
+test('npm publish keeps the bin entry', () => {
+  const { stderr } = spawnSync(
+    'npm',
+    ['publish', '--dry-run', '--access', 'public'],
+    {
+      cwd: root,
+      encoding: 'utf8',
+      shell: process.platform === 'win32',
+    },
+  )
+
+  assert.doesNotMatch(stderr, /"bin/, 'npm dropped or rewrote the bin field')
 })
