@@ -33,6 +33,17 @@ for (const { name, template } of manifest.createConfig.templates) {
   })
 }
 
+test('templates pin the current oxfmt and oxlint configs', () => {
+  for (const name of ['oxfmt-config', 'oxlint-config']) {
+    const { version } = JSON.parse(read(`../${name}/package.json`))
+
+    for (const { template } of manifest.createConfig.templates) {
+      const { devDependencies } = JSON.parse(read(`${template}/package.json`))
+      assert.equal(devDependencies[`@froko/${name}`], version, name)
+    }
+  }
+})
+
 test('published tarball contains the dotfiles', () => {
   const [{ files }] = JSON.parse(
     execFileSync('npm', ['pack', '--dry-run', '--json'], {
