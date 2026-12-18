@@ -56,6 +56,12 @@ tests, then `nx release --yes` (version bump for all packages as one fixed
 group, changelog, release commit, tag, push, GitHub release, publish). Use the
 `dry-run` input to preview, and `publish-only` to retry a failed publish.
 
+- `tools/release/version-actions.js` (`release.version.versionActions` in
+  `nx.json`) extends the Nx JS version actions: when `@froko/create` is
+  versioned, it also pins `@froko/oxfmt-config` and `@froko/oxlint-config` in
+  `packages/create/templates/app/package.json` to the new version (all packages
+  are one fixed group), so the release commit and the published template stay in
+  sync. A `create` test fails if the pins differ from the package versions.
 - Pushing to `main` uses a GitHub App token (`BOT_CLIENT_ID` and
   `BOT_PRIVATE_KEY` secrets, `actions/create-github-app-token`). The `main`
   ruleset requires pull requests, so the app must be in the ruleset's bypass
