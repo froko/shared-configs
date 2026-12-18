@@ -10,8 +10,8 @@
     "check": "vp check"
   },
   "devDependencies": {
-    "@froko/oxfmt-config": "^3.3.0",
-    "@froko/oxlint-config": "^3.3.0",
+    "@froko/oxfmt-config": "3.4.0",
+    "@froko/oxlint-config": "3.4.0",
     "typescript": "~7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@latest",
     "vite-plus": "latest"
