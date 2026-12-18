@@ -1,3 +1,13 @@
+## 3.4.1 (2026-12-18)
+
+### 🩹 Fixes
+
+- **create:** pin oxfmt and oxlint configs to the released version ([#131](https://github.com/froko/shared-configs/pull/131))
+
+### ❤️ Thank You
+
+- Patrick Ineichen @froko
+
 ## 3.4.0 (2026-12-16)
 
 ### 🚀 Features
